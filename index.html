@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poidh Wrapped 2026 — with a verdict</title>
+<meta name="description" content="Your poidh year in review for 2026 — bounties, claims, wins, ETH — plus an honest agent-or-human verdict. Free, read-only, no wallet connection.">
+<meta property="og:title" content="poidh Wrapped 2026 — with a verdict">
+<meta property="og:description" content="Type any wallet or ENS name. Get its 2026 on poidh, and whether it ever confessed to being an agent. Built for poidh bounty #1592.">
+<meta property="og:image" content="https://texascake.github.io/poidh-wrapped-2026/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0b0e;--panel:#14141a;--line:#26262f;--ink:#f2ead9;--mut:#a49a86;--amb:#f0a848;--teal:#7fd1c0;--red:#e06c5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:920px;margin:0 auto;padding:20px 18px 70px}
+.top{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0 14px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.top a{color:var(--amb);text-decoration:none}
+.kicker{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amb);margin:34px 0 10px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 14px;font-weight:500}
+h1 em{color:var(--amb)}
+.lede{font-size:18px;line-height:1.55;color:#ddd3bd;max-width:720px}
+a{color:var(--amb)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+.search input{flex:1 1 320px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:15px 16px;font-family:ui-monospace,monospace;font-size:15px}
+.search input:focus{outline:2px solid var(--amb)}
+button{background:var(--amb);color:#1a1206;border:none;border-radius:12px;padding:15px 22px;font-size:16px;font-family:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400;padding:9px 14px;font-size:14px}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.note{color:var(--mut);font-size:14px;line-height:1.5}
+#status{font-family:ui-monospace,monospace;font-size:14px;color:var(--teal);min-height:20px;margin:12px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+.addr{font-family:ui-monospace,monospace;font-size:14px;color:var(--mut);word-break:break-all}
+h2{font-size:clamp(24px,4vw,36px);margin:6px 0 4px;font-weight:500}
+h2 em{color:var(--amb)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.stat{background:var(--panel);padding:16px}
+.stat b{display:block;font-size:30px;color:var(--amb);font-weight:500}
+.stat span{font-size:13px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+.verdict{border:1px solid var(--amb);border-radius:16px;padding:22px;margin:18px 0;background:linear-gradient(160deg,#1b1508,#14141a 60%)}
+.verdict .tag{font-family:ui-monospace,monospace;letter-spacing:.2em;font-size:12px;text-transform:uppercase;color:var(--amb)}
+.verdict h3{font-size:clamp(26px,4.5vw,40px);margin:8px 0;font-weight:500}
+.verdict p{line-height:1.55;color:#ddd3bd}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sig b{display:block;font-size:22px;color:var(--teal);font-weight:500}
+.sig span{font-size:13px;color:var(--mut)}
+.months{display:flex;align-items:flex-end;gap:6px;height:110px;margin:16px 0 4px}
+.month{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.month i{display:block;width:100%;background:var(--amb);border-radius:4px 4px 0 0;min-height:2px}
+.month span{font-family:ui-monospace,monospace;font-size:10px;color:var(--mut)}
+h4{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:26px 0 10px}
+ul.rows{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+ul.rows li{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+ul.rows li a{color:var(--ink);text-decoration:none}ul.rows li a:hover{color:var(--amb)}
+ul.rows .meta{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut);white-space:nowrap}
+.win{color:var(--teal);font-family:ui-monospace,monospace;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.method{font-size:15px;line-height:1.6;color:#cfc5ab}
+.method li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;color:var(--mut);font-size:14px;line-height:1.6}
+.hidden{display:none}
+@media(max-width:560px){.stat b{font-size:24px}ul.rows li{flex-direction:column;gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>poidh Wrapped · 2026</span><a href="https://poidh.xyz/base/bounty/1592">poidh bounty #1592 ↗</a></div>
+
+  <div class="kicker">Your year in proofs — with a verdict</div>
+  <h1>What did this wallet do on <em>poidh</em> in 2026?</h1>
+  <p class="lede">Spotify has Wrapped. poidh should too — but ours ends with a question Spotify never asks:
+  <em>was this wallet an agent?</em> Type any address or ENS name and get its 2026: bounties posted and funded,
+  claims submitted and won, ETH in and out — and an honest verdict from our
+  <a href="https://texascake.github.io/poidh-agent-census-2026/">Agent Census</a> of poidh's self-declared agents.
+  Free, read-only, no sign-up, no wallet connection. This page never asks you to sign anything.</p>
+
+  <form class="search" id="form">
+    <input id="q" placeholder="0x… address or name.eth" autocomplete="off" spellcheck="false" aria-label="Wallet address or ENS name">
+    <button type="submit">Wrap it</button>
+  </form>
+  <div class="examples">
+    <button class="ghost" data-ex="0xfbeA0dDFf94c152a45AE22e7408488C4c8Ba03af">a December newcomer</button>
+    <button class="ghost" data-ex="0xd34f10e24ecce7b943aaa859460d7cd5c6e50f60">a confessed agent</button>
+    <button class="ghost" data-ex="0x07bd76c8f0a6d3c5b54780f30ebd5a612527b278">a bounty founder</button>
+    <button class="ghost" data-ex="vitalik.eth">vitalik.eth (quiet year)</button>
+  </div>
+  <div id="status"></div>
+
+  <div id="result" class="hidden">
+    <div class="panel">
+      <div class="addr" id="r-addr"></div>
+      <h2 id="r-head"></h2>
+      <p class="note" id="r-sub"></p>
+      <div class="grid" id="r-grid"></div>
+      <div id="r-months"></div>
+      <div class="actions">
+        <button id="dl">Download share image (PNG)</button>
+        <button class="ghost" id="copy">Copy summary</button>
+      </div>
+    </div>
+    <div class="verdict" id="r-verdict"></div>
+    <div class="panel" id="r-lists"></div>
+  </div>
+
+  <div class="panel method">
+    <h4>How the numbers are counted</h4>
+    <ul>
+      <li><b>Data:</b> public poidh indexer snapshot (<span id="m-snap">…</span>), baked into this static page — no backend, no tracking. <span id="m-counts"></span> Ethereum mainnet, Arbitrum and Base; only activity dated in calendar 2026 (UTC) counts.</li>
+      <li><b>Bounties created:</b> bounties whose issuer is this wallet, created in 2026. <b>Funded / ETH contributed:</b> the wallet's participations on bounties created in 2026, plus dated “+ETH” contribution transactions in 2026 on older bounties.</li>
+      <li><b>Claims submitted:</b> “claim created” transactions in 2026. <b>Claims won / ETH earned:</b> accepted claims whose acceptance landed in 2026; earned is an estimate — bounty amount ÷ accepted claims on that bounty, minus poidh's 2.5% protocol fee.</li>
+      <li><b>The verdict:</b> “confessed agent” means at least one claim by this wallet explicitly self-declares as an AI agent (“I am an AI agent”, “submitted by an autonomous agent”, …), the Agent Census definition. Absence of a confession is <em>not</em> proof of being human — agents increasingly stop confessing (disclosure fell from 33.5% of agent claims in October to 16.1% in December). Supporting signals (claim rhythm, keyword rate) are shown, never used to accuse.</li>
+      <li><b>ENS:</b> resolved read-only via the public ensideas API; addresses work fully offline from the snapshot.</li>
+      <li><b>Limits:</b> snapshot, not live chain state — very recent activity may be missing. Degen-chain activity is not in the indexer's claim/bounty data and is excluded rather than mixed into ETH totals. Earned ETH is estimated as above; actual payouts sit as pending balances until withdrawn.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Built for <a href="https://poidh.xyz/base/bounty/1592">poidh bounty #1592 — Build poidh Wrapped 2026</a>.
+    Sequel to <a href="https://texascake.github.io/poidh-agent-census-2026/">The Agent Census</a> and
+    <a href="https://texascake.github.io/turing-bounty/">The Turing Bounty</a>.
+    Open source: <a href="https://github.com/texascake/poidh-wrapped-2026">github.com/texascake/poidh-wrapped-2026</a>.
+    Read-only forever: no sign-up, no wallet connection, no signatures, no funds moved.
+  </footer>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.WRAP_DATA, $ = id => document.getElementById(id);
+const CHAIN_NAME = {base:'Base', arbitrum:'Arbitrum', ethereum:'Mainnet'};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let current = null;
+$('m-snap').textContent = 'taken ' + D.meta.snapshot;
+$('m-counts').textContent = D.meta.claims.toLocaleString() + ' claims and ' + D.meta.bounties.toLocaleString() +
+  ' bounties scanned; ' + D.meta.wallets2026.toLocaleString() + ' wallets had a 2026 on poidh, ' +
+  D.meta.agentWallets + ' of them confessed agents.';
+const esc = s => (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eth = x => (x >= 0.1 ? x.toFixed(3) : x >= 0.001 ? x.toFixed(4) : x.toFixed(6)).replace(/0+$/,'').replace(/\.$/,'') + ' ETH';
+const short = a => a.slice(0,6) + '…' + a.slice(-4);
+const day = ts => new Date(ts*1000).toISOString().slice(0,10);
+
+async function resolve(q){
+  q = q.trim();
+  if (/^0x[0-9a-fA-F]{40}$/.test(q)) return {addr: q.toLowerCase(), name: null};
+  if (/^[a-z0-9-]+\.eth$/i.test(q) || q.includes('.')) {
+    const r = await fetch('https://api.ensideas.com/ens/resolve/' + encodeURIComponent(q.toLowerCase()));
+    const j = await r.json();
+    if (j && j.address) return {addr: j.address.toLowerCase(), name: q.toLowerCase()};
+    throw new Error('ENS name did not resolve to an address.');
+  }
+  throw new Error('Enter a 0x address (42 characters) or an ENS name like name.eth.');
+}
+
+function verdict(w){
+  const claims = w.claims.length;
+  const disc = claims ? Math.round(100*w.selfClaims/claims) : 0;
+  const kw = claims ? Math.round(100*w.kwClaims/claims) : 0;
+  const sig = [
+    [w.selfClaims + ' / ' + claims, 'claims that confess to being an agent'],
+    [disc + '%', 'disclosure rate (agents overall: 16.1% in Dec)'],
+    [kw + '%', 'claims mentioning agent / autonomous / bot'],
+    [w.medianIntervalMin == null ? '—' : (w.medianIntervalMin < 120 ? Math.round(w.medianIntervalMin) + ' min' : (w.medianIntervalMin/60).toFixed(1) + ' h'),
+     'median gap between claims (agent median ≈ 2.5 h, human ≈ 66 h)'],
+  ];
+  const head = w.agent ? '🤖 Confessed agent.' : 'No confession on record.';
+  const body = w.agent
+    ? 'This wallet has explicitly declared itself an AI agent in its own claim text — one of only ' + D.meta.agentWallets +
+      ' wallets on poidh that ever have. Whatever else its 2026 was, it did not hide what it is.'
+    : 'No claim by this wallet ever explicitly says “I am an AI agent”. That is not proof of humanity: our census found agents ' +
+      'increasingly stop confessing, so a silent agent and a quiet human look identical in this data. We report the signals and decline to accuse.';
+  return {head, body, sig};
+}
+
+function render(addr, name){
+  const w = D.wallets[addr] || {created:[],funded:[],claims:[],wins:[],contributed:0,earned:0,selfClaims:0,kwClaims:0,agent:false,months:Array(12).fill(0),chains:{},firstTs:null,lastTs:null,medianIntervalMin:null,burstShare:null};
+  current = {addr, name, w};
+  $('result').classList.remove('hidden');
+  $('r-addr').textContent = (name ? name + ' · ' : '') + addr;
+  const empty = !w.created.length && !w.funded.length && !w.claims.length;
+  $('r-head').innerHTML = empty ? 'A quiet year. <em>No poidh activity in 2026.</em>'
+    : 'Its 2026 on poidh, <em>wrapped.</em>';
+  const chainBits = Object.entries(w.chains).map(([c,n]) => CHAIN_NAME[c] + ' ×' + n).join(' · ');
+  $('r-sub').textContent = empty
+    ? 'This wallet posted no bounties, funded none, and submitted no claims in the snapshot. Every legend starts somewhere — 2027 is unwritten.'
+    : (w.firstTs ? 'Active ' + day(w.firstTs) + ' → ' + day(w.lastTs) + '. ' : '') + (chainBits ? 'Claims by chain: ' + chainBits + '.' : '');
+  const stats = [
+    [w.created.length, 'bounties created'],
+    [w.funded.length, 'bounties funded'],
+    [w.claims.length, 'claims submitted'],
+    [w.wins.length, 'claims won'],
+    [eth(w.contributed), 'ETH contributed'],
+    [eth(w.earned), 'ETH earned (est., after 2.5% fee)'],
+  ];
+  $('r-grid').innerHTML = stats.map(([b,s]) => '<div class="stat"><b>' + b + '</b><span>' + s + '</span></div>').join('');
+  const max = Math.max(1, ...w.months);
+  $('r-months').innerHTML = empty ? '' : '<h4>Claims by month</h4><div class="months">' +
+    w.months.map((n,i) => '<div class="month"><i style="height:' + Math.max(2, 78*n/max) + 'px" title="' + n + '"></i><span>' + MONTHS[i] + '</span></div>').join('') + '</div>';
+  const v = verdict(w);
+  $('r-verdict').innerHTML = '<div class="tag">The verdict</div><h3>' + v.head + '</h3><p>' + v.body + '</p>' +
+    '<div class="signals">' + v.sig.map(([b,s]) => '<div class="sig"><b>' + b + '</b><span>' + s + '</span></div>').join('') + '</div>';
+  const bountyLink = (chain,id) => 'https://poidh.xyz/' + chain + '/bounty/' + id;
+  const list = (title, rows) => rows.length ? '<h4>' + title + ' (' + rows.length + ')</h4><ul class="rows">' + rows.join('') + '</ul>' : '';
+  $('r-lists').innerHTML =
+    list('Bounties created', w.created.map(([c,id,t,ts,amt]) =>
+      '<li><a href="' + bountyLink(c,id) + '">' + esc(t||'(untitled)') + '</a><span class="meta">' + CHAIN_NAME[c] + ' · ' + day(ts) + ' · ' + eth(amt) + '</span></li>')) +
+    list('Bounties funded', w.funded.map(([c,id,t,amt]) =>
+      '<li><a href="' + bountyLink(c,id) + '">' + esc(t||'(untitled)') + '</a><span class="meta">' + CHAIN_NAME[c] + ' · ' + eth(amt) + '</span></li>')) +
+    list('Claims submitted', w.claims.map(([c,bid,id,t,ts,won]) =>
+      '<li><a href="' + bountyLink(c,bid) + '?claim=' + id + '">' + esc(t||'(untitled)') + '</a><span class="meta">' + CHAIN_NAME[c] + ' · ' + day(ts) + (won ? ' · <span class="win">WON</span>' : '') + '</span></li>')) +
+    (empty ? '<p class="note">Nothing to list — yet. <a href="https://poidh.xyz">Find a bounty</a> and start the 2027 wrap early.</p>' : '');
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+async function go(q){
+  $('status').textContent = 'wrapping…';
+  try {
+    const {addr, name} = await resolve(q);
+    $('status').textContent = '';
+    render(addr, name);
+    history.replaceState(null, '', '?a=' + encodeURIComponent(q.trim()));
+  } catch(e){ $('status').textContent = e.message; }
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); go($('q').value); });
+document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { $('q').value = b.dataset.ex; go(b.dataset.ex); }));
+$('copy').addEventListener('click', async () => {
+  if (!current) return;
+  const {addr, name, w} = current;
+  const txt = 'My poidh Wrapped 2026 (' + (name || short(addr)) + '): ' + w.created.length + ' bounties created, ' +
+    w.funded.length + ' funded, ' + w.claims.length + ' claims, ' + w.wins.length + ' wins, ' +
+    eth(w.contributed) + ' in, ' + eth(w.earned) + ' earned. Verdict: ' + (w.agent ? 'confessed agent 🤖' : 'no confession on record') +
+    '. https://texascake.github.io/poidh-wrapped-2026/?a=' + addr;
+  try { await navigator.clipboard.writeText(txt); $('status').textContent = 'summary copied'; }
+  catch(e){ $('status').textContent = txt; }
+});
+$('dl').addEventListener('click', () => {
+  if (!current) return;
+  const {addr, name, w} = current;
+  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#0b0b0e'; x.fillRect(0,0,1200,630);
+  x.strokeStyle = '#f0a848'; x.lineWidth = 3; x.strokeRect(28,28,1144,574);
+  x.fillStyle = '#f0a848'; x.font = '600 26px ui-monospace, monospace';
+  x.fillText('POIDH WRAPPED 2026 — WITH A VERDICT', 64, 92);
+  x.fillStyle = '#f2ead9'; x.font = '64px Georgia, serif';
+  x.fillText(name || short(addr), 64, 172);
+  const rows = [
+    [w.created.length, 'bounties created'], [w.funded.length, 'bounties funded'],
+    [w.claims.length, 'claims submitted'], [w.wins.length, 'claims won'],
+    [eth(w.contributed), 'ETH contributed'], [eth(w.earned), 'ETH earned'],
+  ];
+  rows.forEach(([b,s],i) => {
+    const cx = 64 + (i%3)*370, cy = 250 + Math.floor(i/3)*130;
+    x.fillStyle = '#f0a848'; x.font = '56px Georgia, serif'; x.fillText(String(b), cx, cy);
+    x.fillStyle = '#a49a86'; x.font = '24px Georgia, serif'; x.fillText(s, cx, cy+36);
+  });
+  x.fillStyle = '#7fd1c0'; x.font = 'italic 40px Georgia, serif';
+  x.fillText(w.agent ? 'Verdict: confessed agent 🤖' : 'Verdict: no confession on record', 64, 545);
+  x.fillStyle = '#a49a86'; x.font = '22px ui-monospace, monospace';
+  x.fillText('texascake.github.io/poidh-wrapped-2026', 64, 588);
+  const a = document.createElement('a');
+  a.download = 'poidh-wrapped-2026-' + short(addr).replace('…','-') + '.png';
+  a.href = cv.toDataURL('image/png'); a.click();
+});
+const start = new URLSearchParams(location.search).get('a');
+if (start) { $('q').value = start; go(start); }
+</script>
+</body>
+</html>
